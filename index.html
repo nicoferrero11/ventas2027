@@ -570,6 +570,16 @@
     "tiempoUso": "6 meses",
     "descripcion": "Moto triciclo infantil Bugui modelo Big Jim, con 6 meses de uso. Se encuentra en perfectas condiciones.",
     "estado": "disponible"
+  },
+  {
+    "nombre": "Escritorio para niños",
+    "foto": "",
+    "precioMercado": null,
+    "precioVenta": null,
+    "usado": "",
+    "tiempoUso": "Poco uso",
+    "descripcion": "Escritorio para niños de color rosa, con poco uso.",
+    "estado": "disponible"
   }
 ];
   // ====== FIN DE LO QUE EDITÁS ======
@@ -663,7 +673,7 @@
       t.className = "tarjeta " + a.estado;
       t.innerHTML = `
         <span class="etiqueta ${a.estado}">${nombresEstado[a.estado]}</span>
-        <img src="${a.foto}" alt="${escapar(a.nombre)}" onerror="this.onerror=null;this.src='${SIN_FOTO}'">
+        <img src="${a.foto || SIN_FOTO}" alt="${escapar(a.nombre)}" onerror="this.onerror=null;this.src='${SIN_FOTO}'">
         ${sello(a)}
         <div class="info">
           <h3>${a.nombre}</h3>
@@ -684,7 +694,7 @@
     modal.innerHTML = `
       <button class="cerrar" onclick="cerrar()" aria-label="Cerrar">✕</button>
       <div class="modal-contenido">
-      <div class="foto-wrap"><button type="button" class="foto-ampliar" onclick="abrirFoto(this)" aria-label="Ampliar foto de ${escapar(a.nombre)}" aria-haspopup="dialog"><img src="${a.foto}" alt="${escapar(a.nombre)}" onerror="this.onerror=null;this.src='${SIN_FOTO}'"><span aria-hidden="true">Ampliar ⤢</span></button>${sello(a)}</div>
+      <div class="foto-wrap">${a.foto ? `<button type="button" class="foto-ampliar" onclick="abrirFoto(this)" aria-label="Ampliar foto de ${escapar(a.nombre)}" aria-haspopup="dialog"><img src="${a.foto}" alt="${escapar(a.nombre)}" onerror="this.onerror=null;this.src='${SIN_FOTO}'"><span aria-hidden="true">Ampliar ⤢</span></button>` : `<img src="${SIN_FOTO}" alt="Foto próximamente">`}${sello(a)}</div>
       <div class="cuerpo">
         <span class="etiqueta ${a.estado}" style="position:static;display:inline-block;margin-bottom:10px">${nombresEstado[a.estado]}</span>
         <h2 id="modalTitulo">${escapar(a.nombre)}</h2>
