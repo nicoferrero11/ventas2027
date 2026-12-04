@@ -195,7 +195,13 @@
   .limpiar-busqueda { min-height: 46px; padding: 8px 12px; border: 1px solid #a5b9ca; border-radius: 12px; background: #fff; color: var(--texto); font: inherit; cursor: pointer; }
   .limpiar-busqueda[hidden] { display: none; }
   .tarjeta { min-width: 0; display: flex; flex-direction: column; }
-  .tarjeta > img { flex-shrink: 0; }
+  .tarjeta > .foto-wrap { flex-shrink: 0; }
+  .etiqueta-retiro {
+    position: absolute; bottom: 8px; left: 8px; max-width: calc(100% - 16px);
+    padding: 5px 8px; border-radius: 7px; background: #ffcb52; color: #352500;
+    font-size: 0.72rem; font-weight: 750; line-height: 1.2;
+    box-shadow: 0 1px 5px rgba(0,0,0,.26);
+  }
   .tarjeta .info { flex: 1; display: flex; flex-direction: column; }
   .tarjeta .precios { margin-top: auto; }
   .tarjeta h3 { overflow-wrap: anywhere; }
@@ -293,7 +299,7 @@
   const CONFIG = {
     whatsapp: "59899452458",   // número con código de país, sin + ni espacios
     moneda: "$",
-    fechaRetiro: "durante febrero de 2027",   // dejalo vacío ("") para ocultar el cartel
+    fechaRetiro: "Febrero 2027",   // dejalo vacío ("") para ocultar el cartel
     zonaRetiro: "Complejo Diamantis Plaza (Buceo, Montevideo)",
     notaRetiro: ""
   };
@@ -662,9 +668,12 @@
       const t = document.createElement("div");
       t.className = "tarjeta " + a.estado;
       t.innerHTML = `
-        <span class="etiqueta ${a.estado}">${nombresEstado[a.estado]}</span>
-        <img src="${a.foto || SIN_FOTO}" alt="${escapar(a.nombre)}" onerror="this.onerror=null;this.src='${SIN_FOTO}'">
-        ${sello(a)}
+        <div class="foto-wrap">
+          <img src="${a.foto || SIN_FOTO}" alt="${escapar(a.nombre)}" onerror="this.onerror=null;this.src='${SIN_FOTO}'">
+          <span class="etiqueta ${a.estado}">${nombresEstado[a.estado]}</span>
+          ${sello(a)}
+          ${a.retiroFebrero && a.estado !== "vendido" ? '<span class="etiqueta-retiro">Retira Febrero 2027</span>' : ""}
+        </div>
         <div class="info">
           <h3>${a.nombre}</h3>
           ${bloquePrecios(a)}
@@ -802,14 +811,14 @@
 
   const aviso = document.getElementById("avisoRetiro");
   if (CONFIG.fechaRetiro) {
-    aviso.innerHTML = "📅 Se retira <span>" + CONFIG.fechaRetiro + "</span>" +
+    aviso.innerHTML = "📅 Algunos se retiran durante <span>" + CONFIG.fechaRetiro + "</span>" +
       (CONFIG.zonaRetiro ? "<br>📍 " + CONFIG.zonaRetiro : "") +
       (CONFIG.notaRetiro ? '<br><small style="font-weight:400">' + CONFIG.notaRetiro + "</small>" : "");
   } else {
     aviso.style.display = "none";
   }
 
-  document.getElementById("piePagina").textContent = ["Venta por mudanza", CONFIG.zonaRetiro, CONFIG.fechaRetiro ? "Retiro " + CONFIG.fechaRetiro : ""].filter(Boolean).join(" · ");
+  document.getElementById("piePagina").textContent = ["Venta por mudanza", CONFIG.zonaRetiro, CONFIG.fechaRetiro ? "Algunos se retiran durante " + CONFIG.fechaRetiro : ""].filter(Boolean).join(" · ");
   document.getElementById("btnGeneral").href = "https://wa.me/" + CONFIG.whatsapp + "?text=" + encodeURIComponent("Hola Nico! Tengo una consulta sobre la venta por mudanza.");
 
 
