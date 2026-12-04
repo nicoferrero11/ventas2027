@@ -197,11 +197,13 @@
   .tarjeta { min-width: 0; display: flex; flex-direction: column; }
   .tarjeta > .foto-wrap { flex-shrink: 0; }
   .etiqueta-retiro {
-    position: absolute; bottom: 8px; left: 8px; max-width: calc(100% - 16px);
+    display: inline-block;
     padding: 5px 8px; border-radius: 7px; background: #ffcb52; color: #352500;
     font-size: 0.72rem; font-weight: 750; line-height: 1.2;
     box-shadow: 0 1px 5px rgba(0,0,0,.26);
   }
+  .foto-wrap .etiqueta-retiro { position: absolute; bottom: 8px; left: 8px; max-width: calc(100% - 16px); }
+  .cuerpo .etiqueta-retiro { margin-top: 12px; }
   .tarjeta .info { flex: 1; display: flex; flex-direction: column; }
   .tarjeta .precios { margin-top: auto; }
   .tarjeta h3 { overflow-wrap: anywhere; }
@@ -596,6 +598,12 @@
     return "";
   }
 
+  function etiquetaRetiro(a) {
+    return a.retiroFebrero && a.estado !== "vendido"
+      ? '<span class="etiqueta-retiro">Retira Febrero 2027</span>'
+      : "";
+  }
+
   function precio(n, moneda = CONFIG.moneda) { return n > 0 ? (moneda === "USD" ? "USD " : moneda) + n.toLocaleString("es-UY") : "Consultar precio"; }
 
   function bloqueDatos(a) {
@@ -673,7 +681,7 @@
           <img src="${a.foto || SIN_FOTO}" alt="${escapar(a.nombre)}" onerror="this.onerror=null;this.src='${SIN_FOTO}'">
           <span class="etiqueta ${a.estado}">${nombresEstado[a.estado]}</span>
           ${sello(a)}
-          ${a.retiroFebrero && a.estado !== "vendido" ? '<span class="etiqueta-retiro">Retira Febrero 2027</span>' : ""}
+          ${etiquetaRetiro(a)}
         </div>
         <div class="info">
           <h3>${a.nombre}</h3>
@@ -699,6 +707,7 @@
         <span class="etiqueta ${a.estado}" style="position:static;display:inline-block;margin-bottom:10px">${nombresEstado[a.estado]}</span>
         <h2 id="modalTitulo">${escapar(a.nombre)}</h2>
         ${bloquePrecios(a)}
+        ${etiquetaRetiro(a)}
         ${bloqueDatos(a)}
         <p class="descripcion-articulo">${escapar(a.descripcion)}</p>
       </div>
