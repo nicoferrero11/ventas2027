@@ -575,11 +575,11 @@
     "nombre": "Escritorio infantil rosa con silla regulable",
     "foto": "fotos/escritorio-infantil-rosa-con-silla.jpg",
     "precioMercado": null,
-    "precioVenta": 3000,
+    "precioVenta": 0,
     "usado": "Excelente",
     "tiempoUso": "Muy poco uso",
     "descripcion": "Escritorio rosa y blanco, con muy poco uso. Incluye silla y organizadores superiores. El escritorio y la silla se regulan en altura. La mesa mide 75,5 × 48,5 cm.",
-    "estado": "disponible"
+    "estado": "vendido"
   }
 ];
   // ====== FIN DE LO QUE EDITÁS ======
@@ -620,6 +620,7 @@
   }
 
   function bloquePrecios(a) {
+    if (a.estado === "vendido" && a.precioVenta === 0) return "";
     if (!(a.precioVenta > 0)) {
       return `<div class="precios">
         <div class="fila-precio"><span class="venta" style="font-size:1rem">Consultar precio</span></div>
